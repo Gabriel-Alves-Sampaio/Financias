@@ -1,78 +1,51 @@
-// Seleção dos elementos do DOM
-const inputTarefa = document.getElementById('nova-tarefa');
-const btnAdicionar = document.getElementById('btn-adicionar');
-const listaTarefas = document.getElementById('lista-tarefas');
-const contPendentes = document.getElementById('contador-pendentes');
-const contConcluidas = document.getElementById('contador-concluidas');
+const input = document.getElementById('nova-tarefa');
+const btnAdd = document.getElementById('btn-adicionar');
+const lista = document.getElementById('lista-tarefas');
+const pTotal = document.getElementById('contador-pendentes');
+const cTotal = document.getElementById('contador-concluidas');
 
-let totalPendentes = 0;
-let totalConcluidas = 0;
+let pendentes = 0;
+let concluidas = 0;
 
-// Função para atualizar os números na tela
-function atualizarInterface() {
-    contPendentes.textContent = totalPendentes;
-    contConcluidas.textContent = totalConcluidas;
+function atualizar() {
+    pTotal.textContent = pendentes;
+    cTotal.textContent = concluidas;
 }
 
-// Função para adicionar tarefa
-function adicionarTarefa() {
-    const texto = inputTarefa.value.trim();
-
-    if (texto === "") {
-        alert("Digite uma tarefa!");
-        return;
-    }
+btnAdd.addEventListener('click', () => {
+    const valor = input.value.trim();
+    if (valor === "") return alert("Digite algo!");
 
     const li = document.createElement('li');
-    
     li.innerHTML = `
-        <span class="texto-tarefa">${texto}</span>
-        <div class="acoes">
-            <button class="btn-concluir">Concluir</button>
-            <button class="btn-remover">Remover</button>
+        <span>${valor}</span>
+        <div>
+            <button class="btn-concluir">✔</button>
+            <button class="btn-remover">🗑</button>
         </div>
     `;
 
-    // Evento de Concluir
-    li.querySelector('.btn-concluir').addEventListener('click', function() {
-        if (!li.classList.contains('item-concluido')) {
-            li.classList.add('item-concluido');
-            li.style.opacity = "0.6";
-            li.querySelector('.texto-tarefa').style.textDecoration = "line-through";
-            
-            totalPendentes--;
-            totalConcluidas++;
-            atualizarInterface();
-            this.remove(); // Remove o botão concluir após o uso
+    li.querySelector('.btn-concluir').onclick = function() {
+        if (!li.style.textDecoration) {
+            li.style.textDecoration = "line-through";
+            li.style.opacity = "0.5";
+            pendentes--;
+            concluidas++;
+            atualizar();
+            this.remove();
         }
-    });
+    };
 
-    // Evento de Remover
-    li.querySelector('.btn-remover').addEventListener('click', function() {
-        if (li.classList.contains('item-concluido')) {
-            totalConcluidas--;
-        } else {
-            totalPendentes--;
-        }
+    li.querySelector('.btn-remover').onclick = () => {
+        if (li.style.textDecoration) concluidas--; 
+        else pendentes--;
         li.remove();
-        atualizarInterface();
-    });
+        atualizar();
+    };
 
-    listaTarefas.appendChild(li);
-    totalPendentes++;
-    atualizarInterface();
-
-    // Limpa o campo
-    inputTarefa.value = "";
-    inputTarefa.focus();
-}
-
-// Listeners
-btnAdicionar.addEventListener('click', adicionarTarefa);
-
-// Permite adicionar ao apertar Enter
-inputTarefa.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-        adicionarTarefa();
-    }
+    lista.appendChild(li);
+    pendentes++;
+    atualizar();
+    input.value = "";
+    input.focus();
 });
