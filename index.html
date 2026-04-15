@@ -1,12 +1,38 @@
 <!DOCTYPE html>
-<html lang='pt'>
+<html lang="pt-br">
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Page Title</title>
-    <link rel='stylesheet' href='main.css'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - ADS/ESOFT</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+
+    <div class="app-container">
+        <header>
+            <h1>Gerenciador de Tarefas</h1>
+        </header>
+
+        <section class="input-section">
+            <input type="text" id="nova-tarefa" placeholder="O que precisa ser feito?">
+            <button id="btn-adicionar">Adicionar</button>
+        </section>
+
+        <section class="status-container">
+            <div class="status-card">
+                <span>Pendentes</span>
+                <strong id="contador-pendentes">0</strong>
+            </div>
+            <div class="status-card">
+                <span>Concluídas</span>
+                <strong id="contador-concluidas">0</strong>
+            </div>
+        </section>
+
+        <ul id="lista-tarefas">
+            </ul>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
