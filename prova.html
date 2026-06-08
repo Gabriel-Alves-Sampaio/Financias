@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Insumos Hospitalares - SENAC</title>
+    <link rel="stylesheet" href="prova.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SENAC | Controle de Insumos Hospitalares</h1>
+        <p>Gestão: Enfermeira Camila</p>
+    </header>
+
+    <div class="dashboard-simples card">
+        <h3>Total de Itens em Estoque: <span id="total-itens">0</span></h3>
+    </div>
+
+    <nav class="menu">
+        <button id="btn-estoque" class="aba ativa">Estoque Atual</button>
+        <button id="btn-saida" class="aba">Registrar Saída / Baixa</button>
+        <button id="btn-historico" class="aba">Relatório de Fluxo e Perdas</button>
+    </nav>
+
+    <main>
+
+        <section id="secao-estoque" class="card">
+            <h2>Saldo Físico em Depósito</h2>
+            
+            <div class="busca-container">
+                <input type="text" id="input-busca" placeholder="Pesquisar material...">
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Unidade</th>
+                        <th>Quantidade</th>
+                    </tr>
+                </thead>
+                <tbody id="lista-materiais"></tbody>
+            </table>
+        </section>
+
+        <section id="secao-saida" class="card oculto">
+            <h2>Registrar Saída</h2>
+
+            <form id="form-movimentacao">
+
+                <label>Material / Nome</label>
+                <select id="input-nome" required>
+                    <option value="" disabled selected>Selecione um material</option>
+                </select>
+
+                <label>Quantidade para Baixa</label>
+                <input type="number" id="input-quantidade" min="1" required>
+
+                <input type="hidden" id="input-retirada">
+
+                <label>Responsável</label>
+                <input type="text" id="responsavel" required>
+
+                <label>Destino</label>
+                <input type="text" id="destino" required>
+
+                <label>Motivo</label>
+                <select id="motivo">
+                    <option value="Aula Prática">Aula Prática</option>
+                    <option value="Perda / Extravio">Perda / Extravio</option>
+                    <option value="Produto Vencido">Produto Vencido</option>
+                    <option value="Material Danificado">Material Danificado</option>
+                </select>
+
+                <button type="submit" id="btn-cadastrar" class="btn-baixar">Registrar Baixa</button>
+            </form>
+        </section>
+
+        <section id="secao-historico" class="card oculto">
+            <h2>Histórico Geral</h2>
+
+            <div class="filtros">
+                <button id="btn-todos" type="button">Todos</button>
+                <button id="btn-perdas" type="button">Perdas</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Material</th>
+                        <th>Qtd</th>
+                        <th>Responsável</th>
+                        <th>Destino</th>
+                        <th>Motivo</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-movimentacoes"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="prova.js"></script>
+
+</body>
+</html>
